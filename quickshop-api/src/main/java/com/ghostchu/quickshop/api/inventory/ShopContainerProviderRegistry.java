@@ -1,25 +1,24 @@
 package com.ghostchu.quickshop.api.inventory;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.block.Block;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.atomic.AtomicLong;
-
 /**
  * Stores the block-container providers available to QuickShop.
  *
  * <p>The highest priority provider wins. Providers with equal priority retain registration order,
- * making resolution deterministic across repeated lookups.</p>
+ * making resolution deterministic across repeated lookups.
  */
 public final class ShopContainerProviderRegistry {
 
-  private static final Comparator<Entry> RESOLUTION_ORDER = Comparator
-          .comparingInt((Entry entry) -> entry.provider().priority())
+  private static final Comparator<Entry> RESOLUTION_ORDER =
+      Comparator.comparingInt((Entry entry) -> entry.provider().priority())
           .reversed()
           .thenComparingLong(Entry::sequence);
 
@@ -32,7 +31,8 @@ public final class ShopContainerProviderRegistry {
    * @param plugin the provider owner
    * @param provider the provider
    */
-  public void register(@NotNull final Plugin plugin, @NotNull final ShopContainerProvider provider) {
+  public void register(
+      @NotNull final Plugin plugin, @NotNull final ShopContainerProvider provider) {
 
     providers.add(new Entry(plugin, provider, sequence.getAndIncrement()));
   }
@@ -57,11 +57,11 @@ public final class ShopContainerProviderRegistry {
   public ShopContainerProvider resolve(@NotNull final Block block) {
 
     return providers.stream()
-            .sorted(RESOLUTION_ORDER)
-            .map(Entry::provider)
-            .filter(provider -> provider.supports(block))
-            .findFirst()
-            .orElse(null);
+        .sorted(RESOLUTION_ORDER)
+        .map(Entry::provider)
+        .filter(provider -> provider.supports(block))
+        .findFirst()
+        .orElse(null);
   }
 
   /**
@@ -74,18 +74,16 @@ public final class ShopContainerProviderRegistry {
   public ShopContainerProvider find(@NotNull final InventoryWrapperManager manager) {
 
     return providers.stream()
-            .sorted(RESOLUTION_ORDER)
-            .map(Entry::provider)
-            .filter(provider -> provider.getInventoryWrapperManager() == manager
+        .sorted(RESOLUTION_ORDER)
+        .map(Entry::provider)
+        .filter(
+            provider ->
+                provider.getInventoryWrapperManager() == manager
                     || provider.getInventoryWrapperManager().equals(manager))
-            .findFirst()
-            .orElse(null);
+        .findFirst()
+        .orElse(null);
   }
 
   private record Entry(
-          @NotNull Plugin plugin,
-          @NotNull ShopContainerProvider provider,
-          long sequence
-  ) {
-  }
+      @NotNull Plugin plugin, @NotNull ShopContainerProvider provider, long sequence) {}
 }

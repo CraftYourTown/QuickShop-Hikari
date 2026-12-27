@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
  * Resolves a placed block to the inventory wrapper used by a QuickShop.
  *
  * <p>Providers are consulted by priority before QuickShop's Bukkit container fallback. A provider
- * must not load chunks while checking support or creating a wrapper.</p>
+ * must not load chunks while checking support or creating a wrapper.
  */
 public interface ShopContainerProvider {
 
@@ -65,8 +65,8 @@ public interface ShopContainerProvider {
    * Resolves the item stored on a newly created shop.
    *
    * <p>Virtual containers may use this hook to replace the player's requested item with the
-   * container's canonical registered item. The returned stack controls item matching for the
-   * shop, while its amount controls the trade stack size.</p>
+   * container's canonical registered item. The returned stack controls item matching for the shop,
+   * while its amount controls the trade stack size.
    *
    * @param block the supported shop block
    * @param requestedItem the item selected by the player
@@ -74,8 +74,7 @@ public interface ShopContainerProvider {
    */
   @NotNull
   default ItemStack resolveShopItem(
-          @NotNull final Block block,
-          @NotNull final ItemStack requestedItem) {
+      @NotNull final Block block, @NotNull final ItemStack requestedItem) {
 
     return requestedItem.clone();
   }
@@ -84,7 +83,7 @@ public interface ShopContainerProvider {
    * Controls whether QuickShop may write its optimization marker to the physical block state.
    *
    * <p>External providers default to {@code false} because updating a foreign tile state may
-   * overwrite plugin-owned data such as player-head textures.</p>
+   * overwrite plugin-owned data such as player-head textures.
    *
    * @return whether the block marker may be written
    */

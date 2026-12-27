@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -41,6 +42,7 @@ public class ShopBrowseMenu extends Menu {
   public static final String BROWSE_SEARCH = "BROWSE_SEARCH";
   public static final String BROWSE_STOCK_ONLY = "BROWSE_STOCK_ONLY";
   public static final String BROWSE_WORLD_ONLY = "BROWSE_WORLD_ONLY";
+  public static final String BROWSE_GROUP_CACHE = "BROWSE_GROUP_CACHE";
 
   // Data keys for shop list page (when viewing shops for a specific item)
   public static final String SELECTED_ITEM_SHOPS = "SELECTED_ITEM_SHOPS";
@@ -49,12 +51,18 @@ public class ShopBrowseMenu extends Menu {
   public ShopBrowseMenu() {
 
     // Load rows from GUI config
-    final GuiConfig.MenuConfig menuConfig = QuickShop.getInstance().getGuiConfig().getMenuConfig("browse");
-    this.rows = (menuConfig != null? menuConfig.getRows() : 6);
+    final GuiConfig.MenuConfig menuConfig =
+        QuickShop.getInstance().getGuiConfig().getMenuConfig("browse");
+    this.rows = (menuConfig != null ? menuConfig.getRows() : 6);
     this.name = "qs:browse";
     this.title = "Shop Browse";
 
-    setOpen((open)->open.getMenu().setTitle(QuickShopMenu.getTitle(open.getPlayer().identifier(), menuConfig, this.title, null)));
+    setOpen(
+        (open) ->
+            open.getMenu()
+                .setTitle(
+                    QuickShopMenu.getTitle(
+                        open.getPlayer().identifier(), menuConfig, this.title, null)));
 
     // Page 1: Grouped item view (market overview)
     final Page groupedPage = new Page(1);

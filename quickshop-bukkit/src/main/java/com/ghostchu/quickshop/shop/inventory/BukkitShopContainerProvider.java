@@ -8,9 +8,7 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.InventoryHolder;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Resolves the ordinary Bukkit inventory blocks supported by QuickShop configuration.
- */
+/** Resolves the ordinary Bukkit inventory blocks supported by QuickShop configuration. */
 public final class BukkitShopContainerProvider implements ShopContainerProvider {
 
   private final InventoryWrapperManager manager;
@@ -39,9 +37,10 @@ public final class BukkitShopContainerProvider implements ShopContainerProvider 
   }
 
   @Override
-  public @NotNull InventoryWrapper createInventoryWrapper(@NotNull final Block block) throws IllegalArgumentException {
+  public @NotNull InventoryWrapper createInventoryWrapper(@NotNull final Block block)
+      throws IllegalArgumentException {
 
-    if(!(block.getState(false) instanceof InventoryHolder holder)) {
+    if (!(block.getState(false) instanceof InventoryHolder holder)) {
       throw new IllegalArgumentException("Target block is not a Bukkit inventory holder");
     }
     return new BukkitInventoryWrapper(holder.getInventory());
