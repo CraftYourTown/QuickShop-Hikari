@@ -27,6 +27,7 @@ import com.ghostchu.simplereloadlib.ReloadStatus;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.jetbrains.annotations.NotNull;
@@ -44,7 +45,11 @@ public class PlayerLockClickListener extends AbstractProtectionListener {
     super(plugin);
   }
 
-  @EventHandler(ignoreCancelled = true)
+  // Slimefun opens its block menus at NORMAL and cancels the event, so the lock has to run before
+  // it.
+  // Needs to stay after PlayerListener#onClick, which is also LOW but registered first, so trading
+  // still works.
+  @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
   public void onClick(final PlayerInteractEvent e) {
 
     final Block b = e.getClickedBlock();
